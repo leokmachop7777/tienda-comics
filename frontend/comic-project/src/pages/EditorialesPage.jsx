@@ -4,7 +4,6 @@ const EditorialesPage = () => {
   const editoriales = [
     { nombre: 'Panini Comics', id: 1, logo: 'URL_DEL_LOGO_PANINI' },
     { nombre: 'Ivrea Argentina', id: 2, logo: 'URL_DEL_LOGO_IVREA' },
-    // Añade más editoriales aquí
   ];
 
   return (

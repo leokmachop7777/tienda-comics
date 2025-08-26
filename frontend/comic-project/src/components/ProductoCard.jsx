@@ -1,9 +1,9 @@
 import { useContext } from 'react';
 import { ShoppingCart } from 'lucide-react';
-import { CartContext } from '../context/CartContext'; // Importa el contexto
+import { CartContext } from '../context/CartContext'; 
 
 const ProductoCard = ({ producto }) => {
-  const { addToCart } = useContext(CartContext); // Usa el contexto
+  const { addToCart } = useContext(CartContext); 
   
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden group transition-transform duration-300 hover:-translate-y-2">

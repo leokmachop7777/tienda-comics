@@ -13,6 +13,8 @@ import ComicsPage from '../pages/ComicsPage';
 import EditorialesPage from '../pages/EditorialesPage';
 import EditorialDetailPage from '../pages/EditorialDetailPage';
 import SearchResultsPage from '../pages/SearchResultsPage'; 
+import CheckoutPage from '../pages/CheckoutPage';
+import PaymentSuccessPage from '../pages/PaymentSuccessPage';
 
 
 const AppRouter = () => {
@@ -36,6 +38,8 @@ const AppRouter = () => {
             <Route path="/editoriales" element={<EditorialesPage />} />
             <Route path="/editoriales/:id" element={<EditorialDetailPage />} />
             <Route path="/search" element={<SearchResultsPage />} /> 
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/payment-success" element={<PaymentSuccessPage />} />
           </Routes>
         </main>
 

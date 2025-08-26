@@ -52,7 +52,6 @@ const FeaturedProductsSection = () => {
             limit: 5,
           }
         });
-        // CORRECCIÓN: Accedemos a la propiedad 'productos' del objeto de respuesta
         setProductos(data.productos);
         setLoading(false);
       } catch (err) {
@@ -114,7 +113,7 @@ const ValuePropsSection = () => {
 const HomePage = () => {
   return (
     <>
-      {/* CORRECCIÓN: El margen negativo ahora coincide con el padding del MainLayout (pt-20 -> -mt-20) */}
+      
       <div className="-mt-20">
         <HeroSection />
       </div>

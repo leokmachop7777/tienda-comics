@@ -1,11 +1,10 @@
 const db = require('../config/db');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const crypto = require('crypto'); // Módulo nativo de Node.js para generar tokens
+const crypto = require('crypto'); 
 const { sendVerificationEmail } = require('../utils/emailService');
 
-// @desc    Registrar un nuevo usuario
-// @route   POST /api/usuarios/register
+
 exports.getPerfil = async (req, res) => {
   try {
     const [users] = await db.query("SELECT id, nombre, apellido, email, direccion FROM usuarios WHERE id = ?", [req.user.id]);
@@ -19,8 +18,7 @@ exports.getPerfil = async (req, res) => {
   }
 };
 
-// @desc    Actualizar perfil de usuario
-// @route   PUT /api/usuarios/perfil
+
 exports.updatePerfil = async (req, res) => {
   const { nombre, apellido, direccion } = req.body;
   try {
@@ -32,8 +30,7 @@ exports.updatePerfil = async (req, res) => {
   }
 };
 
-// @desc    Cambiar contraseña
-// @route   PUT /api/usuarios/cambiar-password
+
 exports.changePassword = async (req, res) => {
     const { oldPassword, newPassword } = req.body;
     try {
@@ -65,13 +62,11 @@ exports.register = async (req, res) => {
     const salt = await bcrypt.genSalt(10);
     const password_hash = await bcrypt.hash(password, salt);
 
-    // Generar un token de verificación
     const verificationToken = crypto.randomBytes(32).toString('hex');
 
     const sql = "INSERT INTO usuarios (nombre, apellido, email, password_hash, token_verificacion) VALUES (?, ?, ?, ?, ?)";
     await db.query(sql, [nombre, apellido, email, password_hash, verificationToken]);
 
-    // Enviar el correo de verificación
     await sendVerificationEmail(email, verificationToken);
     
     res.status(201).json({ message: 'Registro exitoso. Por favor, revisa tu correo para verificar tu cuenta.' });
@@ -82,13 +77,11 @@ exports.register = async (req, res) => {
   }
 };
 
-// @desc    Autenticar un usuario y obtener token
-// @route   POST /api/usuarios/login
+
 exports.login = async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    // Verificar si el email existe
     const [users] = await db.query("SELECT * FROM usuarios WHERE email = ?", [email]);
     const user = users[0];
     if (user && !user.verificado) {
@@ -96,9 +89,8 @@ exports.login = async (req, res) => {
     }
     
     if (user && (await bcrypt.compare(password, user.password_hash))) {
-      // Si el usuario y la contraseña son correctos, generamos un token
       const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
-        expiresIn: '30d', // El token expira en 30 días
+        expiresIn: '30d', 
       });
       
       

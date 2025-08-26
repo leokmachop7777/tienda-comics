@@ -1,10 +1,8 @@
 const db = require('../config/db');
 
-// @desc    Obtener los pedidos del usuario logueado
-// @route   GET /api/pedidos/mis-pedidos
+
 exports.getMisPedidos = async (req, res) => {
   try {
-    // El ID del usuario viene del middleware de autenticación
     const [pedidos] = await db.query(
       `SELECT p.id, p.fecha_pedido, p.estado, p.total, 
               GROUP_CONCAT(pi.titulo SEPARATOR ', ') AS productos

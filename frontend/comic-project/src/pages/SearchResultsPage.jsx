@@ -6,7 +6,6 @@ const SearchResultsPage = () => {
   const [searchParams] = useSearchParams();
   const query = searchParams.get('q');
 
-  // Memorizamos el filtro de búsqueda para evitar bucles de renderizado
   const filters = useMemo(() => ({ q: query }), [query]);
 
   return (

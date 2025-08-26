@@ -1,9 +1,7 @@
 import { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-// import apiClient from '../api/apiClient'; // Ya no es necesario aquí
 
-// Importa los nuevos componentes
 import ProfileDetails from '../components/profile/ProfileDetails';
 import OrderHistory from '../components/profile/OrderHistory';
 import ChangePassword from '../components/profile/ChangePassword';
@@ -11,7 +9,7 @@ import ChangePassword from '../components/profile/ChangePassword';
 const ProfilePage = () => {
   const { isAuthenticated, logout } = useContext(AuthContext);
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('details'); // 'details', 'orders', 'password'
+  const [activeTab, setActiveTab] = useState('details'); 
 
   useEffect(() => {
     if (!isAuthenticated) {

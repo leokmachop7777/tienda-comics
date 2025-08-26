@@ -3,7 +3,7 @@ import { AuthContext } from './AuthContext';
 
 export const CartContext = createContext();
 
-// --- Funciones Auxiliares (sin cambios) ---
+// --- Funciones Auxiliares  ---
 
 const getCartKey = (userId) => (userId ? `cart_${userId}` : 'cart_guest');
 
@@ -40,10 +40,8 @@ const mergeCarts = (userCart, guestCart) => {
 export const CartProvider = ({ children }) => {
   const { user, isAuthenticated, isLoading } = useContext(AuthContext);
   const [cartItems, setCartItems] = useState([]);
-  // NUEVO: Bandera de estado para controlar la carga inicial del carrito.
   const [isCartLoaded, setIsCartLoaded] = useState(false);
 
-  // EFECTO 1: Cargar y migrar el carrito cuando el estado de autenticación se resuelve.
   useEffect(() => {
     if (isLoading) {
       return;
@@ -64,16 +62,13 @@ export const CartProvider = ({ children }) => {
       setCartItems(loadCartFromStorage(null));
     }
     
-    // Marcamos que la carga inicial del carrito ha finalizado.
     setIsCartLoaded(true);
 
   }, [isAuthenticated, user, isLoading]);
 
 
-  // EFECTO 2: Guardar el carrito en localStorage cada vez que cambie.
   useEffect(() => {
-    // CORRECCIÓN: No guardar nada si el carrito aún no ha sido cargado desde el storage.
-    // Esto previene que se borre el carrito al recargar la página.
+   
     if (!isCartLoaded) {
       return;
     }
@@ -83,10 +78,9 @@ export const CartProvider = ({ children }) => {
     } catch (error) {
       console.error('Error al guardar el carrito:', error);
     }
-  }, [cartItems, user, isCartLoaded]); // Depende de isCartLoaded para la guarda inicial.
+  }, [cartItems, user, isCartLoaded]); 
 
-
-  // --- Funciones para manipular el carrito (sin cambios) ---
+  // --- Funciones para manipular el carrito ---
 
   const addToCart = (product) => {
     setCartItems(prevItems => {

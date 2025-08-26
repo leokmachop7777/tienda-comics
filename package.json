@@ -1,5 +1,6 @@
 {
   "dependencies": {
-    "flyonui": "^2.2.0"
+    "flyonui": "^2.2.0",
+    "mercadopago": "^2.8.0"
   }
 }

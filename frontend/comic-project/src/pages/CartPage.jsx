@@ -44,10 +44,15 @@ const CartPage = () => {
       </div>
 
       <div className="mt-8 p-6 bg-white dark:bg-gray-800 rounded-lg shadow text-right">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Total: <span className="text-cyan-500">${total.toFixed(2)}</span></h2>
-        <button className="mt-4 bg-cyan-600 text-white px-8 py-3 rounded-lg hover:bg-cyan-700 transition-colors w-full md:w-auto">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+          Total: <span className="text-cyan-500">${total.toFixed(2)}</span>
+        </h2>
+        <Link 
+          to="/checkout"
+          className="mt-4 inline-block bg-cyan-600 text-white px-8 py-3 rounded-lg hover:bg-cyan-700 transition-colors w-full md:w-auto text-center"
+        >
           Proceder al Pago
-        </button>
+        </Link>
       </div>
     </div>
   );

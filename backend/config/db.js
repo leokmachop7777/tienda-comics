@@ -1,5 +1,5 @@
 const mysql = require('mysql2');
-require('dotenv').config(); // Carga las variables de entorno del archivo .env
+require('dotenv').config(); 
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
@@ -11,5 +11,5 @@ const pool = mysql.createPool({
   queueLimit: 0
 });
 
-// Exportamos la promesa del pool para poder usar async/await
+
 module.exports = pool.promise();

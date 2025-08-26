@@ -6,13 +6,10 @@ exports.protect = async (req, res, next) => {
 
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
     try {
-      // Obtener token del header
       token = req.headers.authorization.split(' ')[1];
 
-      // Verificar token
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-      // Obtener usuario del token y adjuntarlo al request (sin la contraseña)
       const [users] = await db.query("SELECT id, nombre, email FROM usuarios WHERE id = ?", [decoded.id]);
       req.user = users[0]; // <--- Línea clave
 

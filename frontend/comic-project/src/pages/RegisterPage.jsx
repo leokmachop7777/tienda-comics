@@ -29,8 +29,7 @@ const RegisterPage = () => {
         password,
       });
 
-      setSuccess(response.data.message); // Mensaje desde el backend
-      //  Ya no redirigimos. El usuario debe verificar su email.
+      setSuccess(response.data.message); 
     } catch (err) {
       setError(err.response?.data?.message || 'Error en el registro. Inténtalo de nuevo.');
       console.error(err);

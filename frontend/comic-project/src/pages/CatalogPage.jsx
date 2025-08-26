@@ -9,10 +9,9 @@ const CatalogPage = ({ title, filters = {} }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
 
-  const location = useLocation(); // Para detectar cambios de página
+  const location = useLocation(); 
 
   useEffect(() => {
-    // Resetea a la página 1 cada vez que los filtros o la ruta cambien
     setCurrentPage(1); 
   }, [filters, location.pathname]);
 
@@ -24,7 +23,7 @@ const CatalogPage = ({ title, filters = {} }) => {
           params: {
             ...filters,
             page: currentPage,
-            limit: 10, // Puedes ajustar este número
+            limit: 10, 
           },
         });
         setData(response.data);
